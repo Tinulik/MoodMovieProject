@@ -1,0 +1,57 @@
+﻿@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="mm-hero">
+    <h1>Какво да гледаме тази вечер?</h1>
+    <p>Кажи ни как се чувстваш, а ние ще подберем филми, които пасват на настроението ти.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Movies" asp-action="Recommend">Намери филм</a>
+</section>
+
+<section class="mt-5">
+    <h2 class="mm-section-title">Как се чувстваш днес?</h2>
+    <div class="mm-moods">
+        <a class="mm-mood" asp-controller="Movies" asp-action="Recommend" asp-route-mood="Весел">Весел</a>
+        <a class="mm-mood" asp-controller="Movies" asp-action="Recommend" asp-route-mood="Тъжен">Тъжен</a>
+        <a class="mm-mood" asp-controller="Movies" asp-action="Recommend" asp-route-mood="Уморен">Уморен</a>
+        <a class="mm-mood" asp-controller="Movies" asp-action="Recommend" asp-route-mood="Развълнуван">Развълнуван</a>
+        <a class="mm-mood" asp-controller="Movies" asp-action="Recommend" asp-route-mood="Романтичен">Романтичен</a>
+    </div>
+</section>
+
+@if (Model.SeasonMovies.Any())
+{
+    <section class="mt-5">
+        <h2 class="mm-section-title mm-season-title">@Model.SeasonTitle</h2>
+        <p class="text-muted">@Model.SeasonSubtitle</p>
+        <div class="mm-poster-row">
+            @foreach (var movie in Model.SeasonMovies)
+            {
+                <div class="mm-poster">
+                    <img src="@movie.PosterUrl" alt="@movie.Title" />
+                    <div class="mm-poster-title">@movie.Title</div>
+                    <div class="mm-poster-meta">⭐ @movie.Rating.ToString("0.0")</div>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@if (Model.NowPlaying.Any())
+{
+    <section class="mt-5">
+        <h2 class="mm-section-title">Сега в кината</h2>
+        <div class="mm-poster-row">
+            @foreach (var movie in Model.NowPlaying)
+            {
+                <div class="mm-poster">
+                    <img src="@movie.PosterUrl" alt="@movie.Title" />
+                    <div class="mm-poster-title">@movie.Title</div>
+                    <div class="mm-poster-meta">⭐ @movie.Rating.ToString("0.0")</div>
+                </div>
+            }
+        </div>
+    </section>
+}

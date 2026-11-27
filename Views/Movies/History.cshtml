@@ -1,0 +1,34 @@
+@model List<SearchRecord>
+
+@{
+    ViewData["Title"] = "История";
+}
+
+<section class="mm-page-head">
+    <h1>Моята история</h1>
+    <p class="text-muted">Твоите последни търсения и какво ти е предложено.</p>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Още нямаш търсения. Отиди в <a asp-action="Recommend">Препоръки</a> и избери настроение и жанр.
+    </div>
+}
+else
+{
+    <div class="mm-history">
+        @foreach (var r in Model)
+        {
+            <div class="mm-history-item">
+                <div class="mm-history-top">
+                    <span class="mm-tag">@r.Mood</span>
+                    <span class="mm-tag mm-tag-accent">@r.Genre</span>
+                    <span class="mm-history-date">@r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+                <p class="mm-history-ai">@r.AiMessage</p>
+                <div class="mm-history-movies">@r.MovieTitles</div>
+            </div>
+        }
+    </div>
+}

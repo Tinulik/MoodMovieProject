@@ -1,0 +1,17 @@
+# Build files
+bin/
+obj/
+
+# Rider
+.idea/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Local secrets
+.env
+.env.*
